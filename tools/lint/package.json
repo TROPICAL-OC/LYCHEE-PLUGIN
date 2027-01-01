@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "코드 검사(ESLint). 플러그인을 설치할 때는 쓰지 않습니다",
+  "scripts": {
+    "lint": "cd ../.. && tools/lint/node_modules/.bin/eslint --config tools/lint/eslint.config.mjs ."
+  },
+  "devDependencies": {
+    "eslint": "10.17.0",
+    "globals": "17.15.1"
+  }
+}

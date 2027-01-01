@@ -1,0 +1,18 @@
+{
+  "lychee": 2,
+  "id": "dday",
+  "name": "디데이",
+  "version": "1.0.10",
+  "author": "리치",
+  "planner": "리치",
+  "publisher": "리치",
+  "planning": "human",
+  "development": "ai",
+  "source": "https://github.com/TROPICAL-OC/LYCHEE-PLUGIN/tree/main/plugins/dday",
+  "description": "구분마다 디데이 카드를 만듭니다. 남은 날·지난 날, 매년 반복, 1일째부터 세기, 카드별 색·배경 이미지, 16:9 이미지로 저장.",
+  "kind": "code",
+  "server": "server.js",
+  "client": "client.js",
+  "style": "style.css",
+  "permissions": []
+}

@@ -1,0 +1,67 @@
+/* 프로필 확장판 플러그인 */
+/* 글 칸·스테이터스의 제목: 본문보다 크고 굵게, 아래에 구분선. 본문 글자 크기를 키워도 본문보다 크게 */
+.cpp-h { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); font: 700 max(1.3rem, calc(var(--body-size) * 1.25))/1.35 var(--font-display); word-break: keep-all; overflow-wrap: anywhere; }
+
+/* 테마곡: CD 모양 썸네일 + 「곡명 - 아티스트」 + [재생]·[정지] */
+.cpp-song { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: calc(14px * var(--round, 1)); background: var(--surface); max-width: 460px; }
+.cpp-disc { position: relative; flex: none; width: 52px; height: 52px; padding: 0; border-radius: 50%; overflow: hidden; background: var(--sunk); box-shadow: 0 0 0 1px var(--rule), inset 0 0 0 2px rgba(255, 255, 255, .25); }
+.cpp-disc img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.35); }
+.cpp-disc::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, transparent 30%, rgba(255, 255, 255, .18) 31%, transparent 33%, transparent 60%, rgba(0, 0, 0, .12) 100%); }
+.cpp-hole { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 3px rgba(0, 0, 0, .18); z-index: 1; }
+.is-playing .cpp-disc { animation: cpp-spin 4s linear infinite; }
+@keyframes cpp-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .is-playing .cpp-disc { animation: none; } }
+.cpp-song-text { margin: 0; min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cpp-song-text span { color: var(--muted); }
+.cpp-ctl { flex: none; display: flex; gap: 6px; }
+.cpp-btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: calc(17px * var(--round, 1)); border: 1px solid var(--rule); background: var(--surface); color: var(--ink); font-size: .8667rem; font-weight: 500; }
+.cpp-btn[data-x="play"] { background: var(--c, var(--accent)); border-color: transparent; color: #fff; }
+.cpp-btn[aria-pressed="true"] { opacity: .72; }
+.cpp-btn:disabled { color: var(--faint); cursor: default; }
+.cpp-icon { flex: none; }
+.cpp-i-play { width: 0; height: 0; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent currentColor; }
+.cpp-i-stop { width: 9px; height: 9px; background: currentColor; border-radius: 1.5px; }
+.cpp-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 420px) {
+  .cpp-song { flex-wrap: wrap; }
+  .cpp-song-text { flex-basis: calc(100% - 64px); }
+  .cpp-ctl { width: 100%; justify-content: flex-end; }
+}
+/* 유튜브 플레이어: 소리만 나도록 화면 밖에 둠(200×200 그대로, 숨기거나 0 크기로 만들면 브라우저가 멈출 수 있음) */
+.cpp-player { position: fixed; left: -10000px; top: 0; width: 200px; height: 200px; overflow: hidden; pointer-events: none; }
+.cpp-player:empty { display: none; }
+.cpp-player iframe { width: 200px; height: 200px; border: 0; display: block; }
+
+/* 글 칸 */
+.cpp-sec .cp-text { margin: 0; }
+
+/* 스테이터스 */
+.cpp-radar { display: block; width: 100%; max-width: 380px; height: auto; overflow: visible; }
+.cpp-grid { fill: none; stroke: var(--rule); stroke-width: 1; }
+.cpp-shape { fill: var(--sc, var(--accent)); fill-opacity: .22; stroke: var(--sc, var(--accent)); stroke-width: 2; stroke-linejoin: round; }
+.cpp-dot { fill: var(--sc, var(--accent)); }
+.cpp-label { fill: var(--ink); font-size: 13px; font-weight: 600; dominant-baseline: middle; }
+.cpp-val { fill: var(--muted); font-weight: 500; }
+/* 줄마다 칸 너비가 같도록 표처럼(이름 · 막대 · 값) */
+.cpp-bars { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; align-items: center; gap: 8px 10px; max-width: 480px; font-size: 0.9333rem; }
+.cpp-bar { display: contents; }
+.cpp-bar-v { text-align: right; }
+.cpp-bar-k { font-weight: 600; }
+.cpp-bar-track { height: 10px; border-radius: calc(5px * var(--round, 1)); background: var(--sunk); overflow: hidden; }
+.cpp-bar-track span { display: block; height: 100%; border-radius: calc(5px * var(--round, 1)); background: var(--sc, var(--accent)); }
+.cpp-bar-v { font-variant-numeric: tabular-nums; }
+.cpp-bar-v small { color: var(--muted); }
+
+/* 고치기 칸 */
+.cpp-fs { display: grid; gap: 8px; }
+.cpp-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+.cpp-secs, .cpp-stat-rows { display: grid; gap: 10px; }
+.cpp-sec-row { display: grid; gap: 6px; }
+.cpp-sec-top { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 4px; align-items: center; }
+.cpp-stat-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: 6px; align-items: center; }
+.cpp-style { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.cpp-max { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.cpp-max input { width: 110px; }
+.cpp-fs .btn { justify-self: start; }
+.cpp-body { display: grid; gap: 36px; }
+.cpp-edit { display: grid; gap: 16px; }
