@@ -64,8 +64,6 @@ lychee.plugin('trpg-sheet', api => {
         <tr><td><code>[CC&lt;={근력}]</code></td><td>크툴루의 부름 7판: 대성공·극단적 성공·어려운 성공·보통 성공·실패·대실패</td></tr>
         <tr><td><code>[CC(1)&lt;={근력}]</code></td><td>보너스 주사위 1개(페널티는 <code>CC(-1)</code>)</td></tr>
         <tr><td><code>[{HP}]</code></td><td>지금 값 보기(<code>[{HP} {MP}]</code>처럼 여러 개)</td></tr>
-        <tr><td><code>[판정]</code> <code>[능력치]</code> <code>[이니셔티브]</code> <code>[피해]</code></td><td>1d100, 3d6, 1d20, 1d8+2. 시트가 없어도 됩니다</td></tr>
-        <tr><td><code>[날씨]</code> <code>[조우]</code></td><td>목록에서 문구 하나 뽑기. 시트가 없어도 됩니다</td></tr>
         <tr><td><code>:HP-3</code> <code>:SAN-1d6</code> <code>:행운=50</code></td><td>값 바꾸기(띄어쓰기 뒤나 줄 앞에)</td></tr>
       </tbody></table>
       <p>자주 쓰는 명령은 채팅 팔레트에 적어 두면 글쓰기 칸의 [팔레트]에서 골라 넣을 수 있습니다.</p>
