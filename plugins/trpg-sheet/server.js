@@ -6,12 +6,21 @@
 //   [1d100<={근력}]  [2d6+{근력}/2]  [1d20+{민첩}>=15]   변수({이름})를 넣어 굴리고, 비교가 있으면 성공·실패
 //   [CC<={근력}]  [CC(1)<={근력}]  [CC(-1)<=50]         크툴루의 부름 7판: 보너스(+)·페널티(-) 주사위, 대성공·극단적·어려운·보통 성공·실패·대실패
 //   [{HP}]  [{HP} {MP}]                                 지금 값 보기
+//   [판정]  [능력치]  [이니셔티브]  [피해]               이름 주사위(ROLLS). 시트가 없어도 됨
+//   [날씨]  [조우]                                      문구 뽑기(LISTS). 시트가 없어도 됨
 //   :HP-3  :SAN-1d6  :MP+2  :행운=50                   값 바꾸기(띄어쓰기나 줄 앞에서)
 // 글을 쓴 사람의 그 구분 시트를 쓰고, 그 구분에 시트가 없으면 기본 구분 시트를 씁니다.
 
 export const LIM = { items: 100, value: 99999, palette: 4000, lines: 100, lineLen: 200, expr: 100, dice: 100, faces: 10000, totalDice: 200 };
 // 이름: 띄어쓰기와 계산 기호를 뺀 1~20자(변수로 부를 수 있도록)
 export const NAME_RE = /^[^\s{}[\]()<>=+\-*/:：,，!·]{1,20}$/u;
+// 이름 주사위와 문구 목록(예전의 설정형 플러그인 trpg-dice).
+// 본체는 자동봇 설정의 문구 목록과 설정형 플러그인의 명령을 먼저 처리하므로, 이름이 같으면 그쪽 결과만 나옵니다
+export const ROLLS = { '판정': { n: 1, f: 100, mod: 0 }, '능력치': { n: 3, f: 6, mod: 0 }, '이니셔티브': { n: 1, f: 20, mod: 0 }, '피해': { n: 1, f: 8, mod: 2 } };
+export const LISTS = {
+  '날씨': ['맑음', '흐림', '안개', '비', '소나기', '눈', '바람이 거셈', '천둥번개'],
+  '조우': ['아무도 없음', '길 잃은 상인', '순찰 중인 경비병', '늑대 무리', '수상한 여행자', '부상당한 동물'],
+};
 const key = (au, uid) => `s:${au}:${uid}`;
 const nf = n => Number(n).toLocaleString('ko-KR');
 const lc = s => String(s).toLowerCase();
@@ -171,10 +180,23 @@ function varMap(sheet) {
 }
 const valueText = it => (it.max != null ? `${nf(it.v)}/${nf(it.max)}` : nf(it.v));
 
+/** 이름 주사위·문구 목록. 그런 이름이 없으면 ''. 결과 모양은 본체의 설정형 명령과 같음 */
+export function named(name, rand) {
+  if (Object.hasOwn(LISTS, name)) return `${name} → ${LISTS[name][rand(LISTS[name].length)]}`;
+  if (!Object.hasOwn(ROLLS, name)) return '';
+  const { n, f, mod } = ROLLS[name];
+  const parts = Array.from({ length: n }, () => rand(f) + 1);
+  if (mod) parts.push(mod);
+  const sum = parts.reduce((a, b) => a + b, 0);
+  return `${name}(${n}d${f}${mod ? `+${mod}` : ''}) → ${parts.length > 1 ? `${parts.join(' + ')} = ` : ''}**${sum}**`;
+}
+
 /** [ ] 안의 명령. 이 플러그인이 맡지 않는 것이면 '' */
 export function bracket(body, st, rand) {
   const src = String(body).trim();
   if (!src || src.length > LIM.expr) return '';
+  const byName = named(src, rand);
+  if (byName) return byName;
   const vars = st && st.sheet ? (st.map || (st.map = varMap(st.sheet))) : null;
   // 값 보기: [{HP}] [{HP} {MP}]
   if (/^(\{[^{}]{1,20}\}[\s,/·]*){1,10}$/u.test(src)) {
