@@ -2,12 +2,6 @@
   "lychee": 1,
   "name": "리치 플러그인 모음",
   "plugins": [
-    { "id": "trpg-dice", "name": "TRPG 주사위 모음", "version": "1.0.2", "kind": "data", "author": "리치", "planner": "리치", "publisher": "리치", "planning": "human", "development": "ai", "source": "https://github.com/TROPICAL-OC/LYCHEE-PLUGIN/tree/main/plugins/trpg-dice",
-      "description": "판정·능력치·이니셔티브 주사위를 이름으로 호출하고, 날씨·조우 문구를 뽑습니다.", "path": "plugins/trpg-dice",
-      "sha256": { "plugin.json": "63769fbb8ac71777210fb20c05331a0135739135b9b6189c7106d74d3687aed1" } },
-    { "id": "lychee-themes", "name": "리치 테마 모음", "version": "1.0.2", "kind": "data", "author": "리치", "planner": "리치", "publisher": "리치", "planning": "human", "development": "ai", "source": "https://github.com/TROPICAL-OC/LYCHEE-PLUGIN/tree/main/plugins/lychee-themes",
-      "description": "꽃잎·바다·새벽 색 조합 세 개를 꾸미기 프리셋으로 추가합니다.", "path": "plugins/lychee-themes",
-      "sha256": { "plugin.json": "bdfaaa93c836c2f261df18925323809dc96d577db10794c6d2ef2d82525d35a6" } },
     { "id": "poll", "name": "투표", "version": "1.0.3", "kind": "code", "author": "리치", "planner": "리치", "publisher": "리치", "planning": "human", "development": "ai", "source": "https://github.com/TROPICAL-OC/LYCHEE-PLUGIN/tree/main/plugins/poll",
       "description": "글에 [투표](항목1, 항목2)를 작성하면 글 아래에 투표 칸이 생깁니다.", "path": "plugins/poll",
       "sha256": { "plugin.json": "18e6869089fadc4f4001145c89c4922c38ff3eed0db1a938aebcee45a90deef2", "server.js": "52dfb3f71465bbfab64f44d4d1cce0d75d5c762ed4e9f833b379d7595547b24a", "client.js": "f6027e1cbdb58b2ba243b56c2e7d62a2c88118ab306bdc4abe7011c351bfa2d4", "style.css": "5fa7ac6fadc878b200891ff86b4e87a403ae10f0ad1d97e4bda1ba2cdf50e5f1" } },
